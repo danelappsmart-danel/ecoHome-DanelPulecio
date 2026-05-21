@@ -2,6 +2,8 @@ package com.ecohome.product_service.product;
 
 import com.ecohome.product_service.product.dto.ProductDTO;
 import com.ecohome.product_service.product.mapper.ProductMapper;
+import com.ecohome.product_service.user.UserEntity;
+import com.ecohome.product_service.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,14 +17,18 @@ import java.util.Optional;
 public class ProductService {
 
     private final ProductRepository productRepository;
+    private final UserRepository userRepository;
 
-    public void saveProduct(ProductDTO request) {
+    public void saveProduct(ProductDTO request, String email) {
+
+        UserEntity user = userRepository.findByEmail(email).orElseThrow();
 
         productRepository.save(ProductEntity.builder()
                 .id(request.getId())
                 .name(request.getName())
                 .price(request.getPrice())
                 .createdAt(LocalDateTime.now())
+                .createdBy(user)
                 .build());
     }
 
@@ -49,7 +55,7 @@ public class ProductService {
 
     }
 
-    public Boolean deleteProductById (Long id){
+    public Boolean deleteProductById(Long id) {
         Optional<ProductEntity> pe = productRepository.findById(id);
         if (pe.isEmpty())
             return false;

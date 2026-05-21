@@ -12,6 +12,7 @@ public class ProductMapper {
                 .price(entity.getPrice())
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
+                .userName(entity.getCreatedBy().getUsername())
                 .build();
     }
 }

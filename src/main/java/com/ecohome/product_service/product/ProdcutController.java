@@ -43,7 +43,8 @@ public class ProdcutController {
         }catch (RuntimeException e){
             return ResponseEntity.badRequest().body(e.getMessage());
         }
-        productService.saveProduct(productIn);
+        String email = auth.getName();
+        productService.saveProduct(productIn, email);
         return ResponseEntity.status(201).body("Producto creado con exito");
     }
 
